@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.ingest import router as ingest_router
 from app.api.query import router as query_router
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
@@ -16,3 +17,4 @@ app.add_middleware(
 
 app.include_router(ingest_router)
 app.include_router(query_router)
+app.mount("/", StaticFiles(directory="frontend/dist", html=True), name="frontend")

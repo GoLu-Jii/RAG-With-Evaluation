@@ -1,7 +1,6 @@
 import axios from 'axios';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
-
+const API_URL = import.meta.env.VITE_API_URL || window.location.origin;
 export interface UploadResponse {
   doc_id: string;
   chunks_indexed: number;
